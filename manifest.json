@@ -1,0 +1,63 @@
+{
+   "action": {
+      "default_icon": {
+         "128": "images/128.png",
+         "16": "images/16.png",
+         "32": "images/32.png",
+         "48": "images/48.png"
+      }
+   },
+   "background": {
+      "service_worker": "src/ext/background.js",
+      "type": "module"
+   },
+   "commands": {
+      "toggle-auto-dialer": {
+         "description": "Toggle autodialer on the current page via ctrl shift space.",
+         "suggested_key": {
+            "default": "Ctrl+Shift+Space",
+            "mac": "Command+Shift+Space"
+         }
+      }
+   },
+   "content_scripts": [ {
+      "js": [ "src/ext/app-content-wrapper.js" ],
+      "matches": [ "*://app.trellus.ai/pages/*" ]
+   }, {
+      "all_frames": true,
+      "js": [ "src/ext/dialer-content-wrapper.js" ],
+      "matches": [ "*://app.salesloft.com/*", "*://web.outreach.io/*", "*://orum.com/*", "*://ringcentral.github.io/ringcentral-embeddable/*", "*://app.hubspot.com/calling/*", "*://app.apollo.io/*", "*://www.phoneburner.com/dialer/dial/begin*", "*://salesfinity.co/*", "*://*.connectandsell.com/*", "*://dialpad.com/*", "*://*.kixie.com/*", "*://*.salesforce.com/*", "*://*.force.com/*" ],
+      "run_at": "document_start"
+   } ],
+   "declarative_net_request": {
+      "rule_resources": [ {
+         "enabled": true,
+         "id": "ruleset",
+         "path": "ruleset.json"
+      } ]
+   },
+   "description": "Trellus is an embedded AI power and parallel dialer that works inside your SEP or CRM.",
+   "externally_connectable": {
+      "matches": [ "*://app.trellus.ai/*" ]
+   },
+   "homepage_url": "https://trellus.ai",
+   "host_permissions": [ "*://app.salesloft.com/*", "*://orum.com/*", "*://web.outreach.io/*", "*://ringcentral.github.io/ringcentral-embeddable/*", "*://app.hubspot.com/*", "*://app.apollo.io/*", "*://www.phoneburner.com/dialer/dial/begin*", "*://salesfinity.co/*", "*://*.connectandsell.com/*", "*://dialpad.com/*", "*://*.kixie.com/*", "*://*.salesforce.com/*", "*://*.force.com/*" ],
+   "icons": {
+      "128": "images/128.png",
+      "16": "images/16.png",
+      "32": "images/32.png",
+      "48": "images/48.png"
+   },
+   "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAwVjzxFXzMdepWWFPx6Zp1XzEHEo7eZnLTu8/T0mps5a/uhW+jR6NogiF+t8eAoomCh02lhUe71g75ypUDLm1x01gHtwfLzu58BQbjM2ToercR39UlbuEcC+X3ju1KCXH+4NmFJJBGY+w8NdNhJiKecD934RZNnyGVNKlGueD5PtO3sxTSMSFLeJ/gC4KE45DftMwTxx7sw0JBMsrV62XFa1nsO3XWjTPEvK95uXXyXYL62zntY4KBnFsoICBemZ0h2NxmIoUtdy9iqs1DHlzuqXDF3j7LxbgDSmy5UX579DN/z/BSPRwUayVhOlc3qyQ+Igpo4xcxA7wMDOGb5De0wIDAQAB",
+   "manifest_version": 3,
+   "name": "trellus",
+   "optional_host_permissions": [ "https://*/*", "http://*/*" ],
+   "optional_permissions": [ "scripting", "cookies" ],
+   "permissions": [ "storage", "tabs", "system.display", "declarativeNetRequestWithHostAccess" ],
+   "update_url": "https://clients2.google.com/service/update2/crx",
+   "version": "1.9.4.7",
+   "web_accessible_resources": [ {
+      "matches": [ "\u003Call_urls>" ],
+      "resources": [ "*.png", "*.js", "*.css", "*.html", "*.svg", "*.mp3" ]
+   } ]
+}

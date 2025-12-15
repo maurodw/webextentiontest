@@ -1,0 +1,10 @@
+.activate-btn {
+  background-color: white;
+  opacity: 0.8;
+  box-shadow: rgba(0, 0, 0, 0.19) 0px 10px 20px, rgba(0, 0, 0, 0.23) 0px 6px 6px;;
+}
+
+.activate-btn:hover {
+  opacity: 1;
+  background-color: #ebebeb;
+}
